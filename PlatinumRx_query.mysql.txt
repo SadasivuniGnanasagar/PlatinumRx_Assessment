@@ -1,0 +1,100 @@
+
+mysql> SHOW DATABASES
+    -> ^C
+mysql> CREATE DATABASE platinumrx;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE platinumrx;
+Database changed
+mysql> CREATE TABLE users( user_id VARCHAR(50), name VARCHAR(100), phone_number VARCHAR(15), mail_id VARCHAR(100), billing_address TEXT);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE TABLE bookings(booking_id VARCHAR(50), booking_date DATETIME, room_no VARCHAR(50), user_id VARCHAR(50));
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE items(item_id VARCHAR(50), item_name VARCHAR(100), item_rate INT);
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE TABLE booking_commericals(id VARCHAR(50), booking_id VARCHAR(50), bill_id VARCHAR(50), bill_date DATETIME, item_id VARCHAR(50), item_quatity FLOAT);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> INSERT INTO users VALUES
+    -> ('u1','John','9999999999','john@gmail.com','Address1'),
+    -> ('u2','Sam','8888888888','sam@gmail.com','Address2');
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO bookings VALUES
+    -> ('b1','2021-11-10 10:00:00','r1','u1'),
+    -> ('b2','2021-10-05 12:00:00','r2','u2');
+Query OK, 2 rows affected (0.00 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO items VALUES
+    -> ('i1','Paratha',20),
+    -> ('i2','Veg Curry',100);
+Query OK, 2 rows affected (0.00 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> INSERT INTO booking_commercials VALUES
+    -> ('c1','b1','bill1','2021-11-10 11:00:00','i1',2),
+    -> ('c2','b1','bill1','2021-11-10 11:00:00','i2',1),
+    -> ('c3','b2','bill2','2021-10-05 13:00:00','i2',15);
+ERROR 1146 (42S02): Table 'platinumrx.booking_commercials' doesn't exist
+mysql> SELECT DATABASE();
++------------+
+| DATABASE() |
++------------+
+| platinumrx |
++------------+
+1 row in set (0.00 sec)
+
+mysql> use platinumrx;
+Database changed
+mysql> SHOW TABLES;
++----------------------+
+| Tables_in_platinumrx |
++----------------------+
+| booking_commericals  |
+| bookings             |
+| items                |
+| users                |
++----------------------+
+4 rows in set (0.02 sec)
+
+mysql> INSERT INTO booking_commercials VALUES
+    ->     -> ('c1','b1','bill1','2021-11-10 11:00:00','i1',2),
+    ->     -> ('c2','b1','bill1','2021-11-10 11:00:00','i2',1),
+    -> ^C
+mysql> INSERT INTO booking_commericals VALUES
+    -> ('c1','b1','bill1','2021-11-10 11:00:00','i1',2),
+    ->     -> ('c2','b1','bill1','2021-11-10 11:00:00','i2',1),
+    ->     -> ('c3','b2','bill2','2021-10-05 13:00:00','i2',15);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> ('c2','b1','bill1','2021-11-10 11:00:00','i2',1),
+    -> ('c3','b2','bill2','' at line 3
+mysql> INSERT INTO booking_commericals VALUES
+    -> ('c1','b1','bill1','2021-11-10 11:00:00','i1',2),
+    -> ('c2','b1','bill1','2021-11-10 11:00:00','i2',1),
+    -> ('c3','b2','bill2','2021-10-05 13:00:00','i2',15);
+Query OK, 3 rows affected (0.00 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT user_id, room_no
+    -> FROM bookings b1
+    -> WHERE booking_date = (
+    ->     SELECT MAX(booking_date)
+    ->     FROM bookings b2
+    ->     WHERE b1.user_id = b2.user_id
+    -> );
++---------+---------+
+| user_id | room_no |
++---------+---------+
+| u1      | r1      |
+| u2      | r2      |
++---------+---------+
+2 rows in set (0.01 sec)
+
+mysql>
